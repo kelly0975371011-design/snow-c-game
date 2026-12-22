@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>C SNOW ARENA｜雪境競技場</title>
+<script>
+/* QRCode library fallback: try jsDelivr first, then cdnjs. */
+(function loadQrLibrary(){
+  const sources = [
+    "https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js",
+    "https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"
+  ];
+  let index = 0;
+  function next(){
+    if(index >= sources.length) return;
+    const s = document.createElement("script");
+    s.src = sources[index++];
+    s.onload = function(){ window.__qrLibraryReady = !!window.QRCode; };
+    s.onerror = next;
+    document.head.appendChild(s);
+  }
+  next();
+})();
+</script>
+<style>
+:root{--bg:#071a31;--panel:rgba(12,39,68,.82);--line:rgba(160,213,255,.22);--ice:#9de5ff;--blue:#42b9f5;--white:#eefaff;--muted:#a8c7dc;--green:#7de6c1;--red:#ff8d9c}
+*{box-sizing:border-box}body{margin:0;color:var(--white);font-family:system-ui,-apple-system,"Noto Sans TC",sans-serif;background:radial-gradient(ellipse at 50% 0%,#1a5279 0,#0b2948 42%,#061426 100%);min-height:100vh;overflow-x:hidden}
+#snow{position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.65}.wrap{position:relative;z-index:1;max-width:1120px;margin:auto;padding:22px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:22px}.brand{display:flex;align-items:center;gap:12px}.logo{width:48px;height:48px;border:1px solid #9de5ff88;border-radius:15px;display:grid;place-items:center;background:linear-gradient(145deg,#3b9bc8,#12375c);font-size:25px;box-shadow:0 0 25px #42b9f533}.brand h1{font-size:20px;letter-spacing:2px;margin:0}.brand small{color:var(--muted);letter-spacing:3px}.pill{border:1px solid var(--line);border-radius:99px;padding:8px 12px;color:var(--ice);font-size:12px;background:#0b2948aa}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}button,.tab{cursor:pointer;border:1px solid var(--line);background:#103453;color:var(--white);border-radius:12px;padding:11px 15px;font-weight:650;transition:.2s}button:hover,.tab:hover{border-color:var(--ice);transform:translateY(-1px)}button.primary{background:linear-gradient(120deg,#168bc1,#2364a4);border-color:#8de1ff66;box-shadow:0 8px 24px #168bc133}button.ghost{background:#0b2948}button:disabled{opacity:.45;cursor:not-allowed;transform:none}.tab.active{background:#1b6792;border-color:#8ddfff}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 18px 50px #0003;backdrop-filter:blur(12px)}.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:18px}.eyebrow{color:var(--ice);font-size:12px;letter-spacing:3px}.hero h2{font-size:clamp(30px,5vw,54px);line-height:1.08;margin:12px 0}.hero p{color:var(--muted);line-height:1.8}.statgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}.stat{background:#0a2946;border:1px solid var(--line);border-radius:14px;padding:13px}.stat b{display:block;font-size:22px;color:var(--ice)}.stat span{font-size:12px;color:var(--muted)}
+.quick{display:grid;gap:12px}.quick button{text-align:left;padding:18px}.quick strong{display:block;font-size:16px;margin-bottom:5px}.quick span{font-size:12px;color:var(--muted);font-weight:400}
+.view{display:none}.view.active{display:block}.section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 16px}.section-title h2{margin:0;font-size:23px}.muted{color:var(--muted)}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{display:grid;gap:7px;margin:12px 0}.field label{font-size:13px;color:var(--muted)}input,select{width:100%;background:#061d34;border:1px solid var(--line);border-radius:10px;padding:12px;color:white;font:inherit}.players{display:grid;grid-template-columns:repeat(5,1fr);gap:9px;margin:14px 0}.player{border:1px solid var(--line);background:#0a2946;border-radius:13px;padding:12px;text-align:center;min-height:82px}.player .avatar{font-size:24px}.player small{display:block;color:var(--muted);margin-top:4px}.questionbox{text-align:center;padding:28px 15px;background:linear-gradient(145deg,#0c3658,#102747);border:1px solid #8bdfff55;border-radius:18px}.timer{font-size:42px;font-weight:800;color:var(--ice);font-variant-numeric:tabular-nums}.qtext{font-size:clamp(20px,3vw,30px);font-weight:750;line-height:1.45;margin:15px auto;max-width:720px}.answers{display:flex;justify-content:center;gap:12px;margin-top:20px}.answers button{min-width:130px;font-size:18px;padding:16px}.yes{background:#126b66}.no{background:#763b59}.scoreboard{width:100%;border-collapse:collapse;margin-top:12px}.scoreboard th,.scoreboard td{text-align:left;padding:12px;border-bottom:1px solid var(--line)}.scoreboard th{color:var(--muted);font-size:12px}.tag{font-size:11px;border-radius:20px;padding:4px 8px;background:#174b68;color:var(--ice)}.course{padding:15px;border:1px solid var(--line);border-radius:13px;background:#0a2946;margin:9px 0;display:flex;justify-content:space-between;gap:12px;align-items:center}.course p{margin:4px 0 0;color:var(--muted);font-size:12px}.notice{padding:12px;border:1px solid #65c9ff44;border-radius:12px;background:#0b3150;color:#ccefff;font-size:13px;line-height:1.6}.hidden{display:none!important}footer{text-align:center;color:#7799b3;font-size:12px;padding:24px}
+@media(max-width:760px){.hero,.grid2{grid-template-columns:1fr}.players{grid-template-columns:repeat(2,1fr)}header{align-items:flex-start;flex-direction:column}.statgrid{grid-template-columns:repeat(3,1fr)}.wrap{padding:14px}.panel{padding:17px}.answers button{min-width:0;flex:1}}
+</style></head>
+<body><canvas id="snow"></canvas><div class="wrap">
+<header><div class="brand"><div class="logo">❄</div><div><h1>C SNOW ARENA</h1><small>雪境競技場</small></div></div><div class="pill" id="conn">● 示範模式｜尚未連接 MQTT</div></header>
+<nav>
+<button class="tab active" data-view="home">首頁</button><button class="tab" data-view="battle">多人對戰</button><button class="tab" data-view="spectate">觀戰空間</button><button class="tab" data-view="rank">排行榜</button><button class="tab" data-view="learn">C 語言學習</button>
+</nav>
+<section id="home" class="view active">
+<div class="hero"><div class="panel"><div class="eyebrow">WELCOME TO THE FROZEN BATTLEFIELD</div><h2>在雪境中，<br><span style="color:var(--ice)">用 C 語言決勝負。</span></h2><p>最多五位玩家同場競技。看懂關鍵字、判斷程式觀念，在十秒內做出你的選擇。答題、連勝、累積積分，成為雪境知識王。</p><div class="statgrid"><div class="stat"><b>5</b><span>最多參賽者</span></div><div class="stat"><b>10s</b><span>每題作答時間</span></div><div class="stat"><b>×2</b><span>最高連勝倍率</span></div></div></div>
+<div class="quick"><button class="primary" onclick="show('battle')"><strong>⚔ 建立／加入對戰</strong><span>建立房間、輸入代碼或掃描 QR Code</span></button><button onclick="show('spectate')"><strong>◉ 進入觀戰空間</strong><span>觀看目前進行中的示範賽事</span></button><button onclick="show('learn')"><strong>▤ 複習 C 語言</strong><span>先學習，再進入競技場</span></button><button onclick="show('rank')"><strong>♜ 查看排行榜</strong><span>檢視本機示範成績</span></button></div></div>
+<div class="notice" style="margin-top:16px">第一版可操作原型：目前使用本機模擬玩家與計時器，方便先測試遊戲流程。跨裝置多人連線需要設定 MQTT Broker 與伺服器端裁判，尚未啟用真實網路連線。</div>
+</section>
+<section id="battle" class="view"><div class="panel"><div class="section-title"><h2>❄ 雪境對戰大廳</h2><span class="tag">最多 5 位玩家</span></div><div class="grid2"><div><div class="field"><label>玩家暱稱</label><input id="nickname" maxlength="12" value="SnowPlayer"></div><div class="field"><label>房間代碼</label><input id="roomcode" maxlength="6" placeholder="例如 482915"></div><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="primary" onclick="createRoom()">建立房間</button><button onclick="joinRoom()">加入房間</button></div><div id="roommsg" class="notice" style="margin-top:13px">建立房間後會產生房間代碼與 QR Code（示範連結）。</div><div id="qrwrap" class="hidden" style="margin-top:12px;text-align:center"><div id="qrcode" style="display:inline-block;background:white;padding:10px;border-radius:10px;min-width:180px;min-height:180px"></div><p class="muted" id="qrlabel"></p><div style="display:flex;gap:8px;justify-content:center;flex-wrap:wrap"><button onclick="copyRoomLink()">複製房間連結</button><button onclick="downloadQR()">下載 QR Code</button><button onclick="regenerateQR()">重新產生 QR Code</button></div><p class="muted" style="font-size:12px">提醒：部署到 HTTPS 網址後，其他裝置才能透過此 QR Code 加入。</p></div></div><div><h3 style="margin-top:0">參賽玩家</h3><div class="players" id="lobbyplayers"></div><div class="notice">房主可在準備完成後開始。此原型會自動補入示範玩家，讓你測試五人計分與排行榜。</div><button class="primary" style="width:100%;margin-top:12px" onclick="startGame()">開始對戰</button></div></div></div>
+<div id="gamepanel" class="panel hidden" style="margin-top:16px"><div class="section-title"><h2>⚔ 即時對戰</h2><span class="tag" id="roundlabel">第 1 題</span></div><div class="questionbox"><div class="timer" id="timer">10</div><div class="muted">剩餘作答時間</div><div class="qtext" id="question">C 語言題目</div><div class="answers"><button class="yes" onclick="answer(true)">是 / 正確</button><button class="no" onclick="answer(false)">否 / 錯誤</button></div><div id="feedback" class="muted" style="margin-top:14px">請在 10 秒內選擇答案</div></div><div id="resultarea"></div></div>
+</section>
+<section id="spectate" class="view"><div class="panel"><div class="section-title"><h2>◉ 觀戰空間</h2><span class="tag">觀戰者不佔參賽名額</span></div><p class="muted">觀看目前示範賽事的即時比分與題目狀態。正式版將透過 MQTT 訂閱房間的公開觀戰頻道。</p><div class="notice">❄ 冰原公開賽｜房間 SNOW01｜狀態：準備中</div><div class="players"><div class="player"><div class="avatar">🧊</div>IceFox<small>12 分</small></div><div class="player"><div class="avatar">🐺</div>WolfByte<small>10 分</small></div><div class="player"><div class="avatar">🦉</div>OwlC<small>8 分</small></div></div><button class="primary" onclick="show('rank')">查看目前排名</button></div></section>
+<section id="rank" class="view"><div class="panel"><div class="section-title"><h2>♜ 雪境排行榜</h2><span class="tag">本機示範資料</span></div><table class="scoreboard"><thead><tr><th>排名</th><th>玩家</th><th>積分</th><th>連勝</th></tr></thead><tbody id="rankbody"></tbody></table><button style="margin-top:14px" onclick="renderRanks()">更新排行榜</button></div></section>
+<section id="learn" class="view"><div class="panel"><div class="section-title"><h2>▤ C 語言學習中心</h2><span class="tag">預習／複習</span></div><p class="muted">選擇單元查看重點，再用小測驗確認觀念。學習進度會保存在目前瀏覽器。</p><div id="courses"></div><div id="lesson" class="notice hidden"></div></div></section>
+<footer> C SNOW ARENA · Learn C, Battle Smart · 第一版互動原型</footer></div>
+<script>
+// Browser prototype: client-side demonstration. Production scoring must be authoritative on server.
+const questions=[
+ {q:"C 語言中，int 是用來宣告整數型態的關鍵字。",a:true,e:"int 是 C 語言的基本整數型態關鍵字。"},
+ {q:"printf() 是 C 語言的保留關鍵字。",a:false,e:"printf() 是標準輸入輸出函式，不是關鍵字。"},
+ {q:"C 語言的陣列索引通常從 0 開始。",a:true,e:"第一個元素的索引為 0。"},
+ {q:"break 可以用來直接結束整個程式。",a:false,e:"break 用來離開目前的迴圈或 switch，不是直接結束整個程式。"},
+ {q:"在 C 語言中，字元常數通常使用單引號。",a:true,e:"例如 'A' 是字元常數，字串則使用雙引號。"},
+ {q:"while 迴圈一定至少執行一次。",a:false,e:"while 先判斷條件，條件一開始為假時可能一次也不執行。"},
+ {q:"函式可以使用 return 傳回結果。",a:true,e:"return 可結束函式並傳回符合型態的值。"},
+ {q:"malloc() 配置的記憶體不需要釋放。",a:false,e:"不再使用時應呼叫 free() 釋放動態配置的記憶體。"}
+];
+const courses=[
+["C 語言基礎","程式架構、main()、標頭檔","C 程式常由標頭檔、main() 主程式及其他函式組成。程式通常從 main() 開始執行。"],
+["變數與資料型態","int、float、double、char","變數用來儲存資料。型態決定資料的種類，例如 int 儲存整數、char 儲存字元。"],
+["運算子","算術、比較、邏輯運算子","常見運算子包含 +、-、*、/、%、==、!=、&&、||。注意 = 是指定，== 才是比較。"],
+["輸入與輸出","printf、scanf、格式控制","printf() 負責格式化輸出；scanf() 可讀取輸入。使用 scanf() 時通常要傳入變數位址。"],
+["條件判斷","if、else、switch","條件判斷讓程式依照條件選擇不同執行路徑。"],
+["迴圈結構","for、while、do while","for 適合次數較明確的重複；while 先判斷；do while 至少執行一次。"],
+["陣列與字串","一維、二維陣列、字元陣列","陣列儲存相同型態的多筆資料，索引從 0 開始。C 字串以 '\\0' 結尾。"],
+["函式與指標","參數、回傳值、位址","函式可拆分程式功能。指標變數儲存記憶體位址，可透過 * 存取所指向的資料。"],
+["結構與動態記憶體","struct、malloc、realloc、free","struct 可組合不同型態欄位；動態記憶體使用後要適時 free()。"],
+["檔案與綜合應用","fopen、fclose、排序與搜尋","檔案操作需檢查 fopen() 是否成功，完成後呼叫 fclose()。"]
+];
+let room="";let players=[];let idx=0;let timeLeft=10;let tick=null;let answered=false;let scoreData=[];let streak=0;let myScore=0;let myName="SnowPlayer";
+function show(id){document.querySelectorAll('.view').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('active',x.dataset.view===id));}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{show(b.dataset.view);if(b.dataset.view==="learn")renderCourses()});
+function code(){return String(Math.floor(100000+Math.random()*900000))}
+let currentRoomLink="";
+function makeRoomLink(c){
+ const u=new URL(window.location.href);
+ u.searchParams.set("room",c);
+ u.hash="";
+ return u.toString();
+}
+function drawQR(c){
+ const target=document.getElementById("qrcode");
+ target.innerHTML="";
+ currentRoomLink=makeRoomLink(c);
+ const render = () => {
+  target.innerHTML="";
+  if(window.QRCode){
+   new QRCode(target,{
+    text:currentRoomLink,
+    width:180,
+    height:180,
+    colorDark:"#10243a",
+    colorLight:"#ffffff",
+    correctLevel:QRCode.CorrectLevel.M
+   });
+   document.getElementById("qrlabel").textContent="房間代碼："+c+"｜掃描後開啟房間連結";
+  }else{
+   target.innerHTML='<div style="color:#123;padding:16px;max-width:190px">QR Code 套件尚未載入。請確認網路連線後按「重新產生 QR Code」。</div>';
+   document.getElementById("qrlabel").textContent="房間代碼："+c;
+  }
+ };
+ let attempts=0;
+ const waitForLibrary=()=>{
+  if(window.QRCode){render();return;}
+  if(attempts++ < 30){setTimeout(waitForLibrary,200);return;}
+  render();
+ };
+ waitForLibrary();
+}
+function regenerateQR(){
+ if(!room){alert("請先建立房間");return}
+ drawQR(room);
+}
+function copyRoomLink(){
+ if(!currentRoomLink){alert("請先建立房間");return}
+ if(navigator.clipboard && window.isSecureContext){
+  navigator.clipboard.writeText(currentRoomLink).then(()=>alert("房間連結已複製"));
+ }else{
+  prompt("請複製以下房間連結：",currentRoomLink);
+ }
+}
+function downloadQR(){
+ const img=document.querySelector("#qrcode img");
+ const canvas=document.querySelector("#qrcode canvas");
+ const url=img?img.src:(canvas?canvas.toDataURL("image/png"):null);
+ if(!url){alert("目前沒有可下載的 QR Code");return}
+ const a=document.createElement("a");a.href=url;a.download="C-SNOW-ARENA-"+room+".png";a.click();
+}
+function createRoom(){
+ myName=document.getElementById('nickname').value.trim()||"SnowPlayer";
+ room=code();document.getElementById('roomcode').value=room;
+ players=[myName,"IceFox","WolfByte","OwlC","ByteSnow"];
+ document.getElementById('roommsg').textContent="房間已建立！代碼："+room+"。目前為本機示範房間。";
+ document.getElementById('qrwrap').classList.remove('hidden');
+ drawQR(room);renderPlayers();
+}
+function joinRoom(){myName=document.getElementById('nickname').value.trim()||"SnowPlayer";let c=document.getElementById('roomcode').value.trim();if(!/^\d{6}$/.test(c)){alert("請輸入六位數房間代碼");return}room=c;players=[myName,"IceFox","WolfByte"];document.getElementById('roommsg').textContent="已加入房間 "+room+"（本機模擬）";renderPlayers()}
+function renderPlayers(){document.getElementById('lobbyplayers').innerHTML=players.slice(0,5).map((p,i)=>`<div class="player"><div class="avatar">${["❄️","🦊","🐺","🦉","🐧"][i]}</div>${p}<small>${i===0?"房主":"已準備"}</small></div>`).join("")}
+function startGame(){if(!players.length)createRoom();idx=0;myScore=0;streak=0;scoreData=players.map((p,i)=>({name:p,score:0,streak:0}));document.getElementById('gamepanel').classList.remove('hidden');document.getElementById('resultarea').innerHTML="";nextQuestion()}
+function nextQuestion(){if(idx>=questions.length){finish();return}answered=false;timeLeft=10;document.getElementById('roundlabel').textContent=`第 ${idx+1} / ${questions.length} 題`;document.getElementById('question').textContent=questions[idx].q;document.getElementById('timer').textContent="10";document.getElementById('feedback').textContent="請在 10 秒內選擇答案";document.querySelectorAll('.answers button').forEach(b=>b.disabled=false);clearInterval(tick);tick=setInterval(()=>{timeLeft--;document.getElementById('timer').textContent=timeLeft;if(timeLeft<=0){clearInterval(tick);reveal(null)}},1000)}
+function answer(v){if(answered)return;clearInterval(tick);reveal(v)}
+function reveal(v){if(answered)return;answered=true;document.querySelectorAll('.answers button').forEach(b=>b.disabled=true);let q=questions[idx];let msg="時間到，未作答：0 分。";if(v!==null){if(v===q.a){streak++;let mult=Math.min(2,1+(Math.max(0,streak-1)*.25));let pts=mult;myScore+=pts;scoreData[0].score+=pts;scoreData[0].streak=streak;msg=`答對！ +${pts.toFixed(2)} 分（連勝 ${streak}，倍率 ×${mult.toFixed(2)}）`}else{streak=0;myScore-=1;scoreData[0].score-=1;scoreData[0].streak=0;msg="答錯！ -1 分，連勝中斷。"}}
+document.getElementById('feedback').textContent=msg;document.getElementById('resultarea').innerHTML=`<div class="notice" style="margin-top:12px"><b>正確答案：${q.a?"是":"否"}</b>｜${q.e}<br>${msg}<br><span id="nextcount">3</span> 秒後進入下一題…</div>`;renderRanks();let n=3;let el=document.getElementById('nextcount');let t=setInterval(()=>{n--;if(el)el.textContent=n;if(n<=0){clearInterval(t);idx++;nextQuestion()}},1000)}
+function finish(){
+ clearInterval(tick);
+ document.getElementById('question').textContent="🏆 本場對戰結束！";
+ document.getElementById('timer').textContent="❄";
+ document.getElementById('feedback').textContent="所有玩家最終成績如下";
+ document.querySelector('.answers').innerHTML='<button class="primary" onclick="startGame()">再玩一次</button>';
+ const finalRows=[...scoreData].sort((a,b)=>b.score-a.score);
+ document.getElementById('resultarea').innerHTML=`<div class="panel" style="margin-top:14px;padding:16px"><h3 style="margin:0 0 8px">🏆 全體玩家最終成績</h3><p class="muted" style="font-size:13px">依照總分排序；答錯扣 1 分，未作答不加不扣。</p><table class="scoreboard"><thead><tr><th>名次</th><th>玩家</th><th>總分</th><th>連勝</th></tr></thead><tbody>${finalRows.map((r,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${r.name}${r.name===myName?'（你）':''}</td><td><b>${Number(r.score).toFixed(2)}</b></td><td>${r.streak||0}</td></tr>`).join("")}</tbody></table><div class="notice" style="margin-top:12px">本場共 ${questions.length} 題。成績已更新至本機示範排行榜。</div></div>`;
+ renderRanks();
+}
+function renderRanks(){let rows=[...scoreData];let defaults=[{name:"IceFox",score:12,streak:4},{name:"WolfByte",score:10,streak:2},{name:"OwlC",score:8,streak:1}];rows=[...rows,...defaults.filter(d=>!rows.some(r=>r.name===d.name))].sort((a,b)=>b.score-a.score);document.getElementById('rankbody').innerHTML=rows.map((r,i)=>`<tr><td>${["🥇","🥈","🥉"][i]||i+1}</td><td>${r.name}</td><td>${Number(r.score).toFixed(2)}</td><td>${r.streak||0}</td></tr>`).join("")}
+function renderCourses(){document.getElementById('courses').innerHTML=courses.map((c,i)=>`<div class="course"><div style="flex:1"><b>${String(i+1).padStart(2,'0')}｜${c[0]}</b><p>${c[1]}</p></div><button onclick="lesson(${i})">查看教材</button></div>`).join("");lesson(0)}
+function lesson(i){let l=document.getElementById('lesson');l.classList.remove('hidden');l.innerHTML=`<b>${courses[i][0]}</b><p>${courses[i][2]}</p><button onclick="this.textContent='✓ 已完成';this.disabled=true">標記完成</button>`}
+const invitedRoom=new URLSearchParams(window.location.search).get("room");
+if(invitedRoom && /^\\d{6}$/.test(invitedRoom)){
+ document.getElementById("roomcode").value=invitedRoom;
+ document.getElementById("roommsg").textContent="已讀取邀請房間："+invitedRoom+"。請輸入暱稱後按「加入房間」。";
+}
+renderPlayers();renderRanks();renderCourses();
+// Snowfall animation
+const canvas=document.getElementById('snow'),ctx=canvas.getContext('2d');let flakes=[];function resize(){canvas.width=innerWidth;canvas.height=innerHeight;flakes=Array.from({length:100},()=>({x:Math.random()*canvas.width,y:Math.random()*canvas.height,r:Math.random()*2+1,s:Math.random()*1.2+.4,w:Math.random()*1.2-.6}))}function snow(){ctx.clearRect(0,0,canvas.width,canvas.height);ctx.fillStyle="rgba(220,245,255,.8)";flakes.forEach(f=>{ctx.beginPath();ctx.arc(f.x,f.y,f.r,0,Math.PI*2);ctx.fill();f.y+=f.s;f.x+=f.w;if(f.y>canvas.height){f.y=-5;f.x=Math.random()*canvas.width}if(f.x<0)f.x=canvas.width});requestAnimationFrame(snow)}addEventListener('resize',resize);resize();snow();
+</script></body></html>
